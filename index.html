@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="id" data-style="noir">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rakbih_ — Rakha | Visual &amp; Graphic Designer</title>
+  <meta name="description" content="Portofolio resmi Rakha (rakbih_) — Graphic & Visual Designer. Kurasi poster editorial, otomotif, kampanye sosial, media sosial, wallpaper, dan desain komersial UMKM." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="rakbih_ — Rakha | Visual &amp; Graphic Designer" />
+  <meta property="og:description" content="Kurasi 59 karya desain grafis: poster editorial, otomotif, kampanye sosial, ilustrasi, dan materi promosi UMKM." />
+  <meta property="og:image" content="assets/cover-profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23412D15' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23E1DCC9' font-family='sans-serif' font-weight='700' font-size='34'%3ER%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* 3-Tier Design Tokens: Color Hunt Palette (#000000 #1F150C #412D15 #E1DCC9) */
+      --bg-canvas: #000000;
+      --bg-pure-black: #000000;
+      --bg-surface: #1F150C;
+      --bg-elevated: #412D15;
+      --text-primary: #E1DCC9;
+      --text-secondary: rgba(225, 220, 201, 0.75);
+      --text-muted: rgba(225, 220, 201, 0.52);
+      --border-subtle: rgba(65, 45, 21, 0.85);
+      --border-strong: rgba(225, 220, 201, 0.26);
+      --accent: #E1DCC9;
+      --accent-soft: rgba(65, 45, 21, 0.45);
+      --status-online: #22c55e;
+
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 40px;
+    }
+
+    /* Subtle Noir Ambient Glow (stronger in Noir mode) */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      background:
+        radial-gradient(60% 45% at 50% -10%, rgba(65, 45, 21, 0.45) 0%, transparent 72%),
+        radial-gradient(40% 35% at 85% 25%, rgba(31, 21, 12, 0.5) 0%, transparent 70%);
+      transition: opacity 0.5s var(--ease-out);
+    }
+
+    html[data-style="noir"] .ambient-glow {
+      opacity: 0.95;
+      background:
+        radial-gradient(55% 45% at 50% 0%, rgba(65, 45, 21, 0.55) 0%, transparent 72%),
+        radial-gradient(45% 40% at 20% 60%, rgba(225, 220, 201, 0.05) 0%, transparent 70%);
+    }
+
+    html[data-style="noir"] body {
+      background: var(--bg-pure-black);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Focus Ring Accessibility */
+    :focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 3px;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(0, 0, 0, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    html[data-style="noir"] header {
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .nav-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-online);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      transition: color 0.2s, background 0.2s;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    .nav-cta {
+      background: var(--text-primary) !important;
+      color: var(--bg-pure-black) !important;
+      font-weight: 500;
+      padding: 10px 18px !important;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.9;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-cover {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      aspect-ratio: 4 / 5;
+      height: 100%;
+    }
+
+    .hero-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      filter: contrast(1.06) saturate(0.86) sepia(0.08);
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .hero-cover:hover img {
+      transform: scale(1.03);
+    }
+
+    .hero-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(31, 21, 12, 0.12) 45%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-cover-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.75rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      max-width: 16ch;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .hero-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .hero-desc {
+      max-width: 56ch;
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    .about-card {
+      margin-top: 28px;
+      padding: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      align-items: stretch;
+      box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.85), 0 0 36px -18px rgba(65, 45, 21, 0.4);
+    }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 4px;
+    }
+
+    @media (max-width: 768px) {
+      .about-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .hero-cover {
+        max-width: 320px;
+        aspect-ratio: 1 / 1;
+      }
+    }
+
+    .about-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .about-text strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .about-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      font-family: var(--font-mono);
+    }
+
+    .stat-val {
+      display: block;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* Bento Overview (Only visible in Bento mode) */
+    .bento-intro {
+      display: none;
+      margin-top: 32px;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    html[data-style="bento"] .hero {
+      padding: 56px 0 36px;
+      border-bottom: none;
+    }
+
+    html[data-style="bento"] .bento-intro {
+      display: grid;
+    }
+
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .bento-span-5 { grid-column: span 5; }
+    .bento-span-4 { grid-column: span 4; }
+    .bento-span-3 { grid-column: span 3; }
+
+    .bento-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-pill {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* Filter Bar */
+    .works-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 40px 0 28px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-pure-black);
+      border-color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Works Grid — Adapts across the 3 Styles */
+    .works-grid {
+      display: grid;
+      gap: 28px;
+    }
+
+    /* Style 1: Obsidian Editorial (2-column generous editorial) */
+    html[data-style="editorial"] .works-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 28px;
+    }
+
+    /* Style 2: Matte Bento Grid (3-column tight modular cards) */
+    html[data-style="bento"] .works-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Style 3: Noir Showcase (Masonry-like columns) */
+    html[data-style="noir"] .works-grid {
+      display: block;
+      column-count: 3;
+      column-gap: 24px;
+    }
+
+    html[data-style="noir"] .work-card {
+      break-inside: avoid;
+      margin-bottom: 24px;
+    }
+
+    .work-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-out), border-color 0.3s, background 0.3s, box-shadow 0.35s;
+      text-align: left;
+      color: inherit;
+      width: 100%;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+    }
+
+    html[data-style="noir"] .work-card {
+      background: #120c07;
+      border-radius: var(--radius-sm);
+    }
+
+    html[data-style="noir"] .work-card:hover {
+      background: #1F150C;
+      box-shadow: 0 0 42px -10px rgba(225, 220, 201, 0.16);
+    }
+
+    .work-thumb {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-pure-black);
+    }
+
+    html[data-style="editorial"] .work-thumb {
+      aspect-ratio: 4 / 5;
+    }
+
+    html[data-style="bento"] .work-thumb {
+      aspect-ratio: 1 / 1;
+    }
+
+    html[data-style="noir"] .work-thumb {
+      aspect-ratio: auto;
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-out), filter 0.4s;
+    }
+
+    html[data-style="noir"] .work-thumb img {
+      height: auto;
+    }
+
+    .work-card:hover .work-thumb img {
+      transform: scale(1.03);
+    }
+
+    .slide-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+    }
+
+    .work-info {
+      padding: 18px 20px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .work-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: 4px;
+    }
+
+    .work-cat {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .work-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    /* Style 4: Minimalist Index (Editorial List + Floating Hover Preview) */
+    html[data-style="index"] .works-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    html[data-style="index"] .work-card {
+      flex-direction: row;
+      align-items: center;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 0;
+      background: transparent;
+      padding: 18px 12px;
+      gap: 20px;
+    }
+
+    html[data-style="index"] .work-card:hover {
+      transform: none;
+      background: rgba(31, 21, 12, 0.65);
+      box-shadow: none;
+      padding-left: 20px;
+    }
+
+    html[data-style="index"] .work-thumb {
+      display: none;
+    }
+
+    html[data-style="index"] .work-info {
+      padding: 0;
+      width: 100%;
+      align-items: center;
+    }
+
+    html[data-style="index"] .work-title {
+      font-size: clamp(1.1rem, 2.2vw, 1.65rem);
+      margin-bottom: 2px;
+    }
+
+    html[data-style="index"] .work-index {
+      font-size: 13px;
+    }
+
+    .hover-preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 240px;
+      height: 300px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0;
+      transform: translate3d(-999px, -999px, 0) scale(0.92);
+      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+      display: none;
+    }
+
+    html[data-style="index"] .hover-preview {
+      display: block;
+    }
+
+    .hover-preview.visible {
+      opacity: 1;
+    }
+
+    .hover-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Style 5: Horizontal Filmstrip */
+    html[data-style="filmstrip"] .works-grid {
+      display: flex;
+      flex-direction: row;
+      gap: 22px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 20px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bg-elevated) var(--bg-canvas);
+    }
+
+    html[data-style="filmstrip"] .works-grid::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    html[data-style="filmstrip"] .works-grid::-webkit-scrollbar-track {
+      background: var(--bg-canvas);
+    }
+
+    html[data-style="filmstrip"] .works-grid::-webkit-scrollbar-thumb {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-pill);
+    }
+
+    html[data-style="filmstrip"] .work-card {
+      flex: 0 0 330px;
+      scroll-snap-align: start;
+    }
+
+    html[data-style="filmstrip"] .work-thumb {
+      aspect-ratio: 4 / 5;
+    }
+
+    /* Style 6: Swiss Grid (Sharp Hairline Bordered Matrix) */
+    html[data-style="swiss"] .works-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    html[data-style="swiss"] .work-card {
+      border: none;
+      border-radius: 0;
+      background: var(--bg-canvas);
+    }
+
+    html[data-style="swiss"] .work-card:hover {
+      transform: none;
+      background: var(--bg-surface);
+      box-shadow: none;
+    }
+
+    html[data-style="swiss"] .work-thumb {
+      aspect-ratio: 1 / 1;
+      padding: 18px;
+      background: transparent;
+    }
+
+    html[data-style="swiss"] .work-thumb img {
+      object-fit: contain;
+    }
+
+    html[data-style="swiss"] .work-info {
+      border-top: 1px solid var(--border-subtle);
+      padding: 14px 18px;
+    }
+
+    @media (max-width: 960px) {
+      html[data-style="swiss"] .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      html[data-style="swiss"] .works-grid {
+        grid-template-columns: 1fr;
+      }
+      html[data-style="index"] .hover-preview {
+        display: none !important;
+      }
+      html[data-style="index"] .work-thumb {
+        display: block;
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+        border-radius: 6px;
+      }
+    }
+
+    /* Footer / Contact */
+    footer {
+      margin-top: 96px;
+      padding: 56px 0 40px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .footer-heading span {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-links a {
+      text-decoration: none;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 18px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .social-links a:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    /* Floating Style Switcher Pill */
+    .style-switcher {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      background: rgba(31, 21, 12, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+    }
+
+    .switcher-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 0 10px 0 12px;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .style-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 15px;
+      min-height: 40px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .style-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .style-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-pure-black);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+    }
+
+    .lightbox-media {
+      background: var(--bg-pure-black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      max-height: 90vh;
+      position: relative;
+    }
+
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+    }
+
+    .carousel-controls {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .carousel-controls.visible {
+      display: flex;
+    }
+
+    .carousel-btn {
+      appearance: none;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .carousel-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .lightbox-details {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(14, 14, 17, 0.85);
+      color: var(--text-primary);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: var(--text-primary);
+      color: var(--bg-pure-black);
+    }
+
+    .lightbox-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .lightbox-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .lightbox-desc {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .lightbox-meta-list {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .lightbox-meta-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-secondary);
+    }
+
+    .lightbox-meta-row span:first-child {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      html[data-style="bento"] .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      html[data-style="noir"] .works-grid {
+        column-count: 2;
+      }
+      .bento-span-5, .bento-span-4, .bento-span-3 {
+        grid-column: span 12;
+      }
+      .lightbox-dialog {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      html[data-style="editorial"] .works-grid,
+      html[data-style="bento"] .works-grid {
+        grid-template-columns: 1fr;
+      }
+      html[data-style="noir"] .works-grid {
+        column-count: 1;
+      }
+      .switcher-label {
+        display: none;
+      }
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 120;
+      transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>rakbih_</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#works">Karya</a>
+        <a href="#contact">Tentang</a>
+        <a href="#contact" class="nav-cta">Hubungi Saya</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-meta">
+        <span>Graphic &amp; Visual Designer</span>
+        <span>&bull;</span>
+        <span>Available for Projects</span>
+      </div>
+      <h1>Merancang visual yang <em>tegas, bersih,</em> dan berkarakter.</h1>
+      <div class="about-card">
+        <div class="hero-cover">
+          <img src="assets/cover-profile.jpg" alt="Foto profil utama Rakha — rakbih_" />
+          <div class="hero-cover-caption">
+            <span>rakbih_</span>
+            <span>Visual Designer</span>
+          </div>
+        </div>
+        <div class="about-content">
+          <div style="display: grid; gap: 12px;">
+            <span class="about-kicker">Tentang Saya</span>
+            <p class="about-text">
+              Halo, saya <strong>Rakha</strong> — seorang desainer grafis &amp; visual yang berfokus pada pembuatan <strong>poster editorial, konten media sosial, kampanye organisasi, ilustrasi digital, dan materi promosi UMKM</strong>. Saya senang memadukan tipografi yang kuat, eksplorasi tekstur (<em>halftone</em> &amp; <em>grunge</em>), serta komposisi minimalis agar setiap karya punya pesan yang langsung terasa.
+            </p>
+            <div class="about-tags">
+              <span class="about-tag">Automotive Poster</span>
+              <span class="about-tag">Poster Editorial</span>
+              <span class="about-tag">Social Media</span>
+              <span class="about-tag">Ilustrasi &amp; Wallpaper</span>
+              <span class="about-tag">Visual UMKM</span>
+            </div>
+          </div>
+          <div class="hero-bottom" style="padding-top: 12px; border-top: 1px solid var(--border-subtle);">
+            <div class="hero-stats">
+              <div>
+                <span class="stat-val">59</span>
+                <span class="stat-label">Selected Works</span>
+              </div>
+              <div>
+                <span class="stat-val">2025–26</span>
+                <span class="stat-label">Archive</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra Bento row shown in Matte Bento Grid mode -->
+      <div class="bento-intro">
+        <div class="bento-card bento-span-5">
+          <span class="bento-kicker">Fokus Utama</span>
+          <p style="font-size: 15px; color: var(--text-primary);">
+            Poster Editorial, Social Media Carousel, Brand Visual, dan Ilustrasi Digital dengan pendekatan tipografi kuat.
+          </p>
+        </div>
+        <div class="bento-card bento-span-4">
+          <span class="bento-kicker">Tools</span>
+          <div class="tools-list">
+            <span class="tool-pill">Photoshop</span>
+            <span class="tool-pill">Illustrator</span>
+            <span class="tool-pill">Figma</span>
+            <span class="tool-pill">Typography</span>
+          </div>
+        </div>
+        <div class="bento-card bento-span-3">
+          <span class="bento-kicker">Status</span>
+          <p style="font-size: 14px; color: var(--text-secondary);">
+            Terbuka untuk kolaborasi freelance &amp; proyek desain visual.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" aria-label="Galeri Karya">
+      <div class="works-header">
+        <h2 class="section-title">
+          Selected Works <span class="section-count" id="worksCount">(12)</span>
+        </h2>
+        <div class="filters" role="tablist" aria-label="Filter kategori karya">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Semua</button>
+          <button class="filter-btn" data-filter="automotive" role="tab" aria-selected="false">Automotive</button>
+          <button class="filter-btn" data-filter="poster" role="tab" aria-selected="false">Poster &amp; Kampanye</button>
+          <button class="filter-btn" data-filter="social" role="tab" aria-selected="false">Social Media</button>
+          <button class="filter-btn" data-filter="illustration" role="tab" aria-selected="false">Ilustrasi &amp; Cover</button>
+          <button class="filter-btn" data-filter="wallpaper" role="tab" aria-selected="false">Wallpaper</button>
+          <button class="filter-btn" data-filter="umkm" role="tab" aria-selected="false">Komersial &amp; UMKM</button>
+        </div>
+      </div>
+
+      <div class="works-grid" id="worksGrid"></div>
+    </section>
+
+    <footer id="contact">
+      <div>
+        <div class="bento-kicker" style="margin-bottom: 8px;">Mari Berkolaborasi</div>
+        <h2 class="footer-heading">Punya proyek desain? <span>Ayo ngobrol.</span></h2>
+        <p style="margin-top: 8px; font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary);">rakboh70@gmail.com</p>
+      </div>
+      <div class="social-links">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rakboh70@gmail.com&su=Kolaborasi%20Proyek%20Desain%20%E2%80%94%20rakbih_" target="_blank" rel="noopener noreferrer" id="emailBtn">Kirim Email</a>
+        <button type="button" class="filter-btn" id="copyEmailBtn">Salin Email</button>
+        <a href="https://www.instagram.com/rakbih_?avpt=MWRudjZ2c3FyNGVyNw==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Floating Hover Preview for Minimalist Index -->
+  <div class="hover-preview" id="hoverPreview" aria-hidden="true">
+    <img id="hoverPreviewImg" src="" alt="" />
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" id="lbClose" aria-label="Tutup preview">&times;</button>
+      <div class="lightbox-media">
+        <img id="lbImg" src="" alt="" />
+        <div class="carousel-controls" id="lbCarousel">
+          <button class="carousel-btn" id="lbPrev" aria-label="Slide sebelumnya">&larr;</button>
+          <span class="carousel-counter" id="lbCounter">1 / 4</span>
+          <button class="carousel-btn" id="lbNext" aria-label="Slide berikutnya">&rarr;</button>
+        </div>
+      </div>
+      <div class="lightbox-details">
+        <div>
+          <div class="lightbox-tag" id="lbTag"></div>
+          <h3 class="lightbox-title" id="lbTitle"></h3>
+          <p class="lightbox-desc" id="lbDesc"></p>
+        </div>
+        <div class="lightbox-meta-list">
+          <div class="lightbox-meta-row"><span>Kategori</span><span id="lbCat"></span></div>
+          <div class="lightbox-meta-row"><span>Format</span><span id="lbFormat"></span></div>
+          <div class="lightbox-meta-row"><span>Tahun</span><span id="lbYear"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORKS = [
+      {
+        id: "auto-porsche-718-cayman",
+        title: "Porsche 718 Cayman",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Editorial Poster",
+        desc: "Poster otomotif Porsche 718 Cayman bergaya majalah modern dengan spesifikasi teknis dan komposisi minimalis.",
+        slides: ["ig_shzd_.id/2025-05-29_15-21-12_UTC.webp"]
+      },
+      {
+        id: "auto-koenigsegg-gemera",
+        title: "Koenigsegg Gemera",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Editorial Poster",
+        desc: "Desain poster hypercar Koenigsegg Gemera dengan detail interior, eksterior, dan tipografi metalik.",
+        slides: ["ig_shzd_.id/2025-04-28_09-04-11_UTC.webp"]
+      },
+      {
+        id: "auto-nissan-r34",
+        title: "Nissan Skyline GT-R R34",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Editorial Poster",
+        desc: "Poster ikonik JDM Nissan Skyline GT-R R34 dengan tipografi bertumpuk dan tata letak editorial.",
+        slides: ["ig_shzd_.id/2025-04-16_14-48-22_UTC.webp"]
+      },
+      {
+        id: "auto-nissan-300zx",
+        title: "Nissan 300ZX Z32",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Editorial Poster",
+        desc: "Poster klasik JDM Nissan 300ZX Z32 dengan aksen tipografi Jepang dan detail spesifikasi.",
+        slides: ["ig_shzd_.id/2025-04-15_01-24-18_UTC.webp"]
+      },
+      {
+        id: "auto-nissan-s15-lbwk",
+        title: "Nissan Silvia S15 x Liberty Walk",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Editorial Poster",
+        desc: "Poster Nissan Silvia S15 Liberty Walk dengan komposisi kolase dan warna kuning-putih kontras.",
+        slides: ["ig_shzd_.id/2025-04-14_05-50-46_UTC.webp"]
+      },
+      {
+        id: "auto-lamborghini-aventador",
+        title: "Lamborghini Aventador LP 780-4 Ultimae",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Editorial Poster",
+        desc: "Poster supercar Lamborghini Aventador Ultimae dengan pencahayaan gelap dan tipografi tajam.",
+        slides: ["ig_shzd_.id/2025-04-11_06-36-41_UTC.webp"]
+      },
+      {
+        id: "auto-koenigsegg-agera",
+        title: "Koenigsegg Agera RS",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Editorial Poster",
+        desc: "Poster Koenigsegg Agera RS dengan palet oranye-merah berenergi tinggi dan detail aerodinamika.",
+        slides: ["ig_shzd_.id/2025-04-09_02-18-26_UTC.webp"]
+      },
+      {
+        id: "auto-bmw-m3-cs",
+        title: "BMW M3 CS (G80)",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Editorial Poster",
+        desc: "Desain poster BMW M3 CS G80 bergaya bersih dengan tipografi latar besar dan panel spesifikasi.",
+        slides: ["ig_shzd_.id/2025-04-05_15-55-49_UTC.webp"]
+      },
+      {
+        id: "auto-toyota-ae86",
+        title: "Toyota AE86",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Editorial Poster",
+        desc: "Poster Toyota Sprinter Trueno AE86 bernuansa monokrom dengan tekstur kertas dan tipografi kuas.",
+        slides: ["ig_shzd_.id/2025-03-31_00-46-50_UTC.webp"]
+      },
+      {
+        id: "auto-honda-nsx",
+        title: "Honda NSX-R (NA1)",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Editorial Poster",
+        desc: "Poster Honda NSX-R NA1 bergaya editorial dengan tekstur kertas lipat dan info performa.",
+        slides: ["ig_shzd_.id/2025-03-28_11-14-43_UTC.webp"]
+      },
+      {
+        id: "auto-toyota-supra",
+        title: "Toyota Supra Mk4",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Editorial Poster",
+        desc: "Poster Toyota Supra Mk4 dengan komposisi threshold kuning-hitam dan tipografi repetitif.",
+        slides: ["ig_shzd_.id/2025-03-20_17-29-49_UTC.webp"]
+      },
+      {
+        id: "auto-amg-a-series",
+        title: "Mercedes-AMG A Series",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Automotive Poster 16:9",
+        desc: "Poster landscape Mercedes-AMG A45 S dengan sudut dinamis, kolase detail, dan tipografi skrip.",
+        slides: ["ig_shzd_.id/2025-01-23_02-33-03_UTC.webp"]
+      },
+      {
+        id: "auto-audi-etron",
+        title: "Audi RS e-tron GT",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Automotive Poster 16:9",
+        desc: "Poster futuristik Audi RS e-tron GT dengan garis cahaya dan nuansa biru elektrik.",
+        slides: ["ig_shzd_.id/2025-01-10_06-30-32_UTC.webp"]
+      },
+      {
+        id: "auto-bmw-m3-gtr",
+        title: "BMW M3 GTR 2005 — Most Wanted",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2025",
+        format: "Automotive Poster 16:9",
+        desc: "Poster tribut mobil legendaris BMW M3 GTR E46 dari Need for Speed: Most Wanted.",
+        slides: ["ig_shzd_.id/2025-01-06_11-13-30_UTC.webp"]
+      },
+      {
+        id: "auto-subaru-brz",
+        title: "Subaru BRZ",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2024",
+        format: "Automotive Poster 16:9",
+        desc: "Poster monokrom Subaru BRZ dengan komposisi garasi, bingkai foto, dan tipografi tegas.",
+        slides: ["ig_shzd_.id/2024-12-29_13-18-42_UTC.webp"]
+      },
+      {
+        id: "auto-porsche-rwb",
+        title: "Porsche 911 RWB Edition",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2024",
+        format: "Editorial Poster",
+        desc: "Poster Rauh-Welt Begriff (RWB) Porsche 911 dengan tone hangat retro dan detail bengkel.",
+        slides: ["ig_shzd_.id/2024-12-15_10-01-01_UTC.webp"]
+      },
+      {
+        id: "auto-ford-focus-rs",
+        title: "Ford Focus RS",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2024",
+        format: "Automotive Poster 16:9",
+        desc: "Poster Ford Focus RS dengan aksen oranye-hitam dan tata letak foto inset.",
+        slides: ["ig_shzd_.id/2024-12-03_05-27-15_UTC.webp"]
+      },
+      {
+        id: "auto-porsche-911-1987",
+        title: "Porsche 911 Carrera 1987",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2024",
+        format: "Automotive Poster 16:9",
+        desc: "Poster klasik Porsche 911 Carrera 1987 G-Series dengan pencahayaan senja dan bingkai foto.",
+        slides: ["ig_shzd_.id/2024-12-01_04-48-10_UTC.webp"]
+      },
+      {
+        id: "auto-porsche-718-boxster",
+        title: "Porsche 718 Boxster GTS",
+        category: "automotive",
+        categoryLabel: "Automotive Editorial",
+        year: "2024",
+        format: "Automotive Poster 16:9",
+        desc: "Poster Porsche 718 Boxster GTS dengan tone hijau gelap dan informasi spesifikasi.",
+        slides: ["ig_shzd_.id/2024-11-30_09-58-24_UTC.webp"]
+      },
+      {
+        id: "the-fence",
+        title: "The Fence — Editorial Poster",
+        category: "poster",
+        categoryLabel: "Poster Editorial",
+        year: "2026",
+        format: "Instagram Post (2 Slides)",
+        desc: "Poster tipografi dan ilustrasi gerbang besi bergaya gothic-editorial dengan kontras merah pekat dan hitam.",
+        slides: [
+          "ig_rakbih_/2026-02-04_06-43-57_UTC_1.webp",
+          "ig_rakbih_/2026-02-04_06-43-57_UTC_2.webp"
+        ]
+      },
+      {
+        id: "the-empty-eyes",
+        title: "The Empty Eyes",
+        category: "illustration",
+        categoryLabel: "Experimental Poster",
+        year: "2026",
+        format: "Instagram Post (2 Slides)",
+        desc: "Eksplorasi visual halftone garis melingkar dengan efek distorsi glitch pada bagian iris mata.",
+        slides: [
+          "ig_rakbih_/2026-03-30_03-52-02_UTC_1.webp",
+          "ig_rakbih_/2026-03-30_03-52-02_UTC_2.webp"
+        ]
+      },
+      {
+        id: "sadrah-for-revenge",
+        title: "Sadrah — For Revenge",
+        category: "illustration",
+        categoryLabel: "Lyric & Visual Poster",
+        year: "2025",
+        format: "Instagram Post (2 Slides)",
+        desc: "Poster visual lirik bergaya ilustrasi monokrom dengan palet biru kelam dan tipografi tulis tangan.",
+        slides: [
+          "ig_rakbih_/2025-11-24_05-31-01_UTC_1.webp",
+          "ig_rakbih_/2025-11-24_05-31-01_UTC_2.webp"
+        ]
+      },
+      {
+        id: "lost-feelings-grain",
+        title: "Lost Feelings — Grainy Edition",
+        category: "illustration",
+        categoryLabel: "Experimental Poster",
+        year: "2026",
+        format: "Instagram Post (2 Slides)",
+        desc: "Karya poster eksperimental dengan tekstur noise berat, gradasi warna dingin, dan tipografi serif miring.",
+        slides: [
+          "ig_rakbih_/2026-04-06_01-28-15_UTC_1.webp",
+          "ig_rakbih_/2026-04-06_01-28-15_UTC_2.webp"
+        ]
+      },
+      {
+        id: "lightroom-daniel-caesar",
+        title: "Color Grading — Daniel Caesar Vibe",
+        category: "social",
+        categoryLabel: "Social Media Carousel",
+        year: "2025",
+        format: "Instagram Carousel (5 Slides)",
+        desc: "Konten carousel edukasi editing foto & preset Lightroom bergaya visual album Daniel Caesar.",
+        slides: [
+          "ig_rakbih_/2025-02-24_01-36-35_UTC_1.webp",
+          "ig_rakbih_/2025-02-24_01-36-35_UTC_2.webp",
+          "ig_rakbih_/2025-02-24_01-36-35_UTC_3.webp",
+          "ig_rakbih_/2025-02-24_01-36-35_UTC_5.webp",
+          "ig_rakbih_/2025-02-24_01-36-35_UTC_6.webp"
+        ]
+      },
+      {
+        id: "lightroom-moody-harbor",
+        title: "Lightroom Preset — Moody Harbor",
+        category: "social",
+        categoryLabel: "Social Media Carousel",
+        year: "2025",
+        format: "Instagram Carousel (12 Slides)",
+        desc: "Panduan lengkap settingan Lightroom 12 slide untuk menghasilkan tone foto dramatis dan berkarakter.",
+        slides: [
+          "ig_rakbih_/2025-01-01_14-06-36_UTC_1.webp",
+          "ig_rakbih_/2025-01-01_14-06-36_UTC_2.webp",
+          "ig_rakbih_/2025-01-01_14-06-36_UTC_3.webp",
+          "ig_rakbih_/2025-01-01_14-06-36_UTC_4.webp",
+          "ig_rakbih_/2025-01-01_14-06-36_UTC_5.webp",
+          "ig_rakbih_/2025-01-01_14-06-36_UTC_6.webp",
+          "ig_rakbih_/2025-01-01_14-06-36_UTC_7.webp",
+          "ig_rakbih_/2025-01-01_14-06-36_UTC_8.webp",
+          "ig_rakbih_/2025-01-01_14-06-36_UTC_9.webp",
+          "ig_rakbih_/2025-01-01_14-06-36_UTC_10.webp",
+          "ig_rakbih_/2025-01-01_14-06-36_UTC_11.webp",
+          "ig_rakbih_/2025-01-01_14-06-36_UTC_12.webp"
+        ]
+      },
+      {
+        id: "lightroom-warm-window",
+        title: "Lightroom Preset — Warm Nostalgia",
+        category: "social",
+        categoryLabel: "Social Media Carousel",
+        year: "2025",
+        format: "Instagram Carousel (8 Slides)",
+        desc: "Tutorial color grading bernuansa hangat dan sinematik dalam format carousel 8 slide.",
+        slides: [
+          "ig_rakbih_/2025-01-05_01-19-29_UTC_1.webp",
+          "ig_rakbih_/2025-01-05_01-19-29_UTC_2.webp",
+          "ig_rakbih_/2025-01-05_01-19-29_UTC_3.webp",
+          "ig_rakbih_/2025-01-05_01-19-29_UTC_4.webp",
+          "ig_rakbih_/2025-01-05_01-19-29_UTC_5.webp",
+          "ig_rakbih_/2025-01-05_01-19-29_UTC_6.webp",
+          "ig_rakbih_/2025-01-05_01-19-29_UTC_7.webp",
+          "ig_rakbih_/2025-01-05_01-19-29_UTC_8.webp"
+        ]
+      },
+      {
+        id: "lightroom-sky-teal",
+        title: "Lightroom Preset — Fresh Teal & Blue",
+        category: "social",
+        categoryLabel: "Social Media Carousel",
+        year: "2025",
+        format: "Instagram Carousel (8 Slides)",
+        desc: "Carousel tutorial editing foto arsitektur dan langit dengan tone biru-teal yang cerah dan bersih.",
+        slides: [
+          "ig_rakbih_/2025-05-08_05-20-32_UTC_1.webp",
+          "ig_rakbih_/2025-05-08_05-20-32_UTC_2.webp",
+          "ig_rakbih_/2025-05-08_05-20-32_UTC_3.webp",
+          "ig_rakbih_/2025-05-08_05-20-32_UTC_4.webp",
+          "ig_rakbih_/2025-05-08_05-20-32_UTC_5.webp",
+          "ig_rakbih_/2025-05-08_05-20-32_UTC_6.webp",
+          "ig_rakbih_/2025-05-08_05-20-32_UTC_7.webp",
+          "ig_rakbih_/2025-05-08_05-20-32_UTC_8.webp"
+        ]
+      },
+      {
+        id: "novel-carousel",
+        title: "Tiga Novel Paling Rekomendasi",
+        category: "social",
+        categoryLabel: "Social Media Carousel",
+        year: "2025",
+        format: "Instagram Carousel (4 Slides)",
+        desc: "Seri carousel rekomendasi sastra Indonesia (Laskar Pelangi, Perahu Kertas, Bumi Manusia) dengan komposisi foto tote bag, dedaunan, dan hierarki tipografi yang bersih.",
+        slides: [
+          "assets/novel-cover.jpg",
+          "assets/novel-laskar-pelangi.jpg",
+          "assets/novel-perahu-kertas.jpg",
+          "assets/novel-bumi-manusia.jpg"
+        ]
+      },
+      {
+        id: "pmr-voting",
+        title: "Pemilihan Ketua PMR Skarla",
+        category: "poster",
+        categoryLabel: "Poster Event Organisasi",
+        year: "2025",
+        format: "Poster 4:5",
+        desc: "Desain poster ajakan memilih periode 2025/2026 bergaya zine hitam-putih dengan ilustrasi kotak suara dan tekstur grunge halus.",
+        slides: ["assets/poster-pemilihan-pmr.jpg"]
+      },
+      {
+        id: "night-ride",
+        title: "Night Ride — Cover Art",
+        category: "illustration",
+        categoryLabel: "Experimental / Cover Art",
+        year: "2025",
+        format: "Poster & Cover Art",
+        desc: "Eksplorasi visual bergaya streetwear dan album cover dengan tipografi distorsi kuning kontras di atas fotografi monokrom.",
+        slides: ["assets/poster-night-ride.jpg"]
+      },
+      {
+        id: "bernaung",
+        title: "Bernaung — Kau Ku Nanti Kala Pulang",
+        category: "illustration",
+        categoryLabel: "Ilustrasi & Visual Poem",
+        year: "2025",
+        format: "Poster & Desktop Wallpaper (2 Slides)",
+        desc: "Karya ilustrasi siluet berlatar langit senja merah muda dengan nuansa puitis dan minimalis, tersedia dalam versi poster dan wallpaper desktop.",
+        slides: [
+          "assets/ilustrasi-bernaung.jpg",
+          "assets/wp-bernaung-desktop.jpg"
+        ]
+      },
+      {
+        id: "lost-feelings",
+        title: "The Lost of Feelings",
+        category: "illustration",
+        categoryLabel: "Editorial Poster",
+        year: "2025",
+        format: "Poster 4:5",
+        desc: "Poster tipografi dan komposisi siluet monokrom yang atmosferik, memadukan serif klasik dengan blok teks editorial.",
+        slides: ["assets/ilustrasi-lost-feelings.jpg"]
+      },
+      {
+        id: "take-cigarettes-poster",
+        title: "Take The Cigarettes — Editorial Series",
+        category: "poster",
+        categoryLabel: "Poster Ilustrasi",
+        year: "2025",
+        format: "Print Poster & Phone Wallpaper (2 Slides)",
+        desc: "Ilustrasi gaya engraving/tinta hitam-putih dengan tekstur kertas grunge dan tipografi kontras.",
+        slides: [
+          "assets/poster-take-cigarettes.jpg",
+          "assets/wp-cigarettes-phone.jpg"
+        ]
+      },
+      {
+        id: "damocles",
+        title: "Damocles — The Vengeance",
+        category: "illustration",
+        categoryLabel: "Key Visual / Wallpaper",
+        year: "2025",
+        format: "Desktop Visual 16:9",
+        desc: "Eksplorasi visual bergaya sinematik gelap dengan tekstur threshold merah-hitam dan tipografi bold.",
+        slides: ["assets/wp-damocles.jpg"]
+      },
+      {
+        id: "nother-series",
+        title: "Nother — Halftone Eye Series",
+        category: "wallpaper",
+        categoryLabel: "Wallpaper Series",
+        year: "2025",
+        format: "Desktop & Phone Wallpaper (2 Slides)",
+        desc: "Seri wallpaper eksperimental menggunakan efek halftone dan distorsi glitch pada detail mata monokrom.",
+        slides: [
+          "assets/wp-nother-desktop.jpg",
+          "assets/wp-nother-phone.jpg"
+        ]
+      },
+      {
+        id: "berpura-pura-pulih",
+        title: "Berpura-Pura Pulih Sendiri",
+        category: "wallpaper",
+        categoryLabel: "Typography Wallpaper",
+        year: "2025",
+        format: "Desktop Wallpaper 16:9",
+        desc: "Wallpaper desktop bernuansa biru gelap dengan tekstur kertas lipat, ilustrasi mata halftone, dan perpaduan tipografi serif-script.",
+        slides: ["assets/wp-berpura-pura-pulih.jpg"]
+      },
+      {
+        id: "awan-monokrom",
+        title: "Falling Through Clouds",
+        category: "wallpaper",
+        categoryLabel: "Minimalist Wallpaper",
+        year: "2025",
+        format: "Desktop Wallpaper 16:9",
+        desc: "Wallpaper minimalis hitam-putih menampilkan siluet melayang di antara awan dengan kontras tinggi.",
+        slides: ["assets/wp-awan-monokrom.jpg"]
+      },
+      {
+        id: "just-take-cigarette-wp",
+        title: "Just Take The Cigarette",
+        category: "wallpaper",
+        categoryLabel: "Illustration Wallpaper",
+        year: "2025",
+        format: "Desktop Wallpaper 16:9",
+        desc: "Wallpaper ilustrasi line-art berlatar oranye hangat dengan tekstur noise minimalis.",
+        slides: ["assets/wp-just-take-cigarette.jpg"]
+      },
+      {
+        id: "padang-bunga-wp",
+        title: "Silhouette in the Meadow",
+        category: "wallpaper",
+        categoryLabel: "Photo Manipulation Wallpaper",
+        year: "2025",
+        format: "Desktop Wallpaper 16:9",
+        desc: "Karya manipulasi foto sinematik dengan siluet cahaya putih dan kutipan puitis.",
+        slides: ["assets/wp-padang-bunga.jpg"]
+      },
+      {
+        id: "hari-pancasila",
+        title: "Memperingati Hari Lahir Pancasila",
+        category: "poster",
+        categoryLabel: "Poster Hari Besar",
+        year: "2026",
+        format: "Instagram Story 9:16",
+        desc: "Poster peringatan Hari Lahir Pancasila 1 Juni dengan kolase foto sejarah, siluet Garuda merah, dan tipografi tegas.",
+        slides: ["assets/poster-hari-pancasila.jpg"]
+      },
+      {
+        id: "k3-kebisingan",
+        title: "Kebisingan vs Harmoni — Infografis K3",
+        category: "poster",
+        categoryLabel: "Infografis & Poster Edukasi",
+        year: "2025",
+        format: "Poster 4:5",
+        desc: "Infografis edukasi keselamatan kerja (K3) mengenai batas kebisingan untuk area dapur & smoking area.",
+        slides: ["assets/poster-k3-kebisingan.jpg"]
+      },
+      {
+        id: "update-donasi",
+        title: "Update Donasi — Mufid",
+        category: "social",
+        categoryLabel: "Infografis Social Media",
+        year: "2026",
+        format: "Instagram Feed 4:5",
+        desc: "Desain laporan progres donasi dan lelang amal dengan hierarki angka yang mudah dipindai.",
+        slides: ["assets/social-update-donasi.jpg"]
+      },
+      {
+        id: "idul-adha-abbey",
+        title: "Idul Adha 1447 H — Abbey Road",
+        category: "social",
+        categoryLabel: "Social Media Story",
+        year: "2026",
+        format: "Instagram Story 9:16",
+        desc: "Desain ucapan Idul Adha dengan konsep foto-manipulasi unik parodi Abbey Road.",
+        slides: ["assets/social-idul-adha.jpg"]
+      },
+      {
+        id: "tahun-baru-islam",
+        title: "Tahun Baru Islam 1448 H",
+        category: "social",
+        categoryLabel: "Social Media Story",
+        year: "2026",
+        format: "Instagram Story 9:16",
+        desc: "Poster ucapan Tahun Baru Islam bernuansa hijau gelap dengan tipografi angka besar 1448 dan foto arsitektur masjid.",
+        slides: ["assets/social-tahun-baru-islam.jpg"]
+      },
+      {
+        id: "kedai-qurban",
+        title: "Kedai Narsis — Kaos Qurban Kompak",
+        category: "umkm",
+        categoryLabel: "Komersial & Klien",
+        year: "2025",
+        format: "Promosi Produk (3 Variasi)",
+        desc: "Desain materi promosi produk kaos panitia qurban untuk Kedai Narsis dengan beberapa alternatif visual dan penawaran harga.",
+        slides: [
+          "assets/kedai/qurban-1.jpg",
+          "assets/kedai/qurban-2.jpg",
+          "assets/kedai/qurban-3.jpg"
+        ]
+      },
+      {
+        id: "kedai-tumbler",
+        title: "Kedai Narsis — Souvenir Tumbler",
+        category: "umkm",
+        categoryLabel: "Komersial & Klien",
+        year: "2025",
+        format: "Promosi Produk (2 Variasi)",
+        desc: "Desain katalog promosi souvenir tumbler custom untuk klien korporat dan instansi.",
+        slides: [
+          "assets/kedai/tumbler-1.jpg",
+          "assets/kedai/tumbler-2.jpg"
+        ]
+      },
+      {
+        id: "kedai-mug",
+        title: "Kedai Narsis — Souvenir Mug Custom",
+        category: "umkm",
+        categoryLabel: "Komersial & Klien",
+        year: "2025",
+        format: "Promosi Produk (2 Variasi)",
+        desc: "Materi promosi cetak mug custom dengan mockup produk dan tata letak bersih.",
+        slides: [
+          "assets/kedai/mug-1.jpg",
+          "assets/kedai/mug-2.jpg"
+        ]
+      },
+      {
+        id: "kedai-apparel-bag",
+        title: "Kedai Narsis — Tote Bag & Kaos",
+        category: "umkm",
+        categoryLabel: "Komersial & Klien",
+        year: "2025",
+        format: "Promosi Produk (2 Slides)",
+        desc: "Desain konten promosi souvenir tote bag dan kaos custom untuk kebutuhan acara maupun komunitas.",
+        slides: [
+          "assets/kedai/totebag-1.jpg",
+          "assets/kedai/kaos-1.jpg"
+        ]
+      },
+      {
+        id: "kedai-topi",
+        title: "Kedai Narsis — Souvenir Topi Custom",
+        category: "umkm",
+        categoryLabel: "Komersial & Klien",
+        year: "2025",
+        format: "Promosi Produk (2 Variasi)",
+        desc: "Desain visual promosi topi custom bergaya streetwear dan kasual.",
+        slides: [
+          "assets/kedai/topi-1.jpg",
+          "assets/kedai/topi-2.jpg"
+        ]
+      },
+      {
+        id: "kedai-kipas-lanyard",
+        title: "Kedai Narsis — Kipas Promosi & Lanyard",
+        category: "umkm",
+        categoryLabel: "Komersial & Klien",
+        year: "2025",
+        format: "Promosi Produk (3 Slides)",
+        desc: "Desain promosi kipas tangan dan lanyard custom untuk berbagai brand korporat.",
+        slides: [
+          "assets/kedai/kipas-1.jpg",
+          "assets/kedai/lanyard-1.jpg",
+          "assets/kedai/lanyard-2.jpg"
+        ]
+      },
+      {
+        id: "kedai-ganci-pulpen",
+        title: "Kedai Narsis — Ganci & Pulpen Souvenir",
+        category: "umkm",
+        categoryLabel: "Komersial & Klien",
+        year: "2025",
+        format: "Promosi Produk (4 Slides)",
+        desc: "Katalog visual gantungan kunci (akrilik, rubber, pin) serta pulpen souvenir custom.",
+        slides: [
+          "assets/kedai/ganci-1.jpg",
+          "assets/kedai/ganci-2.jpg",
+          "assets/kedai/pulpen-1.jpg",
+          "assets/kedai/pulpen-2.jpg"
+        ]
+      },
+      {
+        id: "kedai-payung-pdh",
+        title: "Kedai Narsis — Payung & Seragam PDH",
+        category: "umkm",
+        categoryLabel: "Komersial & Klien",
+        year: "2025",
+        format: "Promosi Produk (4 Slides)",
+        desc: "Materi promosi payung custom dan kemeja seragam PDH/PDL untuk perusahaan maupun kampus.",
+        slides: [
+          "assets/kedai/payung-1.jpg",
+          "assets/kedai/payung-2.jpg",
+          "assets/kedai/pdh-1.jpg",
+          "assets/kedai/pdh-2.jpg"
+        ]
+      },
+      {
+        id: "kedai-idcard",
+        title: "Kedai Narsis — ID Card Korporat",
+        category: "umkm",
+        categoryLabel: "Komersial & Klien",
+        year: "2025",
+        format: "Promosi Produk (2 Variasi)",
+        desc: "Desain promosi ID card dan lanyard korporat dengan tampilan mockup profesional.",
+        slides: [
+          "assets/kedai/idcard-1.jpg",
+          "assets/kedai/idcard-2.jpg"
+        ]
+      },
+      {
+        id: "susan-snack",
+        title: "Susan Snack — Roti Unyil",
+        category: "umkm",
+        categoryLabel: "Desain Produk UMKM",
+        year: "2025",
+        format: "Social Media Promo",
+        desc: "Desain promosi produk roti unyil untuk UMKM lokal lengkap dengan info alamat dan akun Instagram.",
+        slides: ["assets/produk-susan-snack.jpg"]
+      },
+      {
+        id: "ramadhan-kareem",
+        title: "Ramadhan Kareem",
+        category: "social",
+        categoryLabel: "Social Media Post",
+        year: "2025",
+        format: "Instagram Feed 4:5",
+        desc: "Poster ucapan Ramadhan dengan efek halftone pada arsitektur masjid berpadu palet warna teal dan putih yang tenang.",
+        slides: ["assets/poster-ramadhan.jpg"]
+      },
+      {
+        id: "hari-sampah",
+        title: "Hari Sampah Sedunia",
+        category: "poster",
+        categoryLabel: "Poster Kampanye",
+        year: "2026",
+        format: "Instagram Story 9:16",
+        desc: "Desain peringatan Hari Sampah Sedunia 21 Februari dengan pengolahan visual monokrom hijau dan tata letak editorial.",
+        slides: ["assets/poster-hari-sampah.jpg"]
+      },
+      {
+        id: "hari-bumi",
+        title: "Hari Bumi Sedunia",
+        category: "poster",
+        categoryLabel: "Poster Kampanye",
+        year: "2025",
+        format: "Instagram Story 9:16",
+        desc: "Komposisi minimalis memadukan tekstur daun hijau dan visual bumi untuk kampanye Hari Bumi Sedunia.",
+        slides: ["assets/poster-hari-bumi.jpg"]
+      },
+      {
+        id: "pmr-idul-fitri",
+        title: "Idul Fitri — PMR",
+        category: "social",
+        categoryLabel: "Social Media Story",
+        year: "2026",
+        format: "Instagram Story 9:16",
+        desc: "Kartu ucapan Hari Raya Idul Fitri untuk organisasi PMR dengan dominasi merah marun dan ilustrasi kubah masjid.",
+        slides: ["assets/poster-idul-fitri-pmr.jpg"]
+      },
+      {
+        id: "pmr-tahun-baru",
+        title: "Selamat Tahun Baru 2026 — PMR",
+        category: "social",
+        categoryLabel: "Social Media Story",
+        year: "2026",
+        format: "Instagram Story 9:16",
+        desc: "Poster ucapan tahun baru dengan fokus tipografi angka 2026 bergaya modern dan ornamen bintang minimalis.",
+        slides: ["assets/poster-tahun-baru-pmr.jpg"]
+      }
+    ];
+
+    const grid = document.getElementById("worksGrid");
+    const countEl = document.getElementById("worksCount");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const styleBtns = document.querySelectorAll(".style-btn");
+    const hoverPreview = document.getElementById("hoverPreview");
+    const hoverPreviewImg = document.getElementById("hoverPreviewImg");
+
+    // Lightbox elements
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTag = document.getElementById("lbTag");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbDesc = document.getElementById("lbDesc");
+    const lbCat = document.getElementById("lbCat");
+    const lbFormat = document.getElementById("lbFormat");
+    const lbYear = document.getElementById("lbYear");
+    const lbCarousel = document.getElementById("lbCarousel");
+    const lbCounter = document.getElementById("lbCounter");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+    const lbClose = document.getElementById("lbClose");
+
+    let activeWork = null;
+    let activeSlide = 0;
+
+    function renderWorks(filter = "all") {
+      const items = filter === "all" ? WORKS : WORKS.filter(w => w.category === filter);
+      countEl.textContent = `(${items.length})`;
+      grid.innerHTML = "";
+
+      items.forEach((work, idx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "work-card";
+        card.setAttribute("aria-label", `Lihat detail ${work.title}`);
+
+        const slideBadge = work.slides.length > 1
+          ? `<span class="slide-badge">${work.slides.length} Slides</span>`
+          : "";
+
+        card.innerHTML = `
+          <div class="work-thumb">
+            <img src="${work.slides[0]}" alt="${work.title}" loading="lazy" />
+            ${slideBadge}
+          </div>
+          <div class="work-info">
+            <div>
+              <div class="work-title">${work.title}</div>
+              <div class="work-cat">${work.categoryLabel}</div>
+            </div>
+            <span class="work-index">${String(idx + 1).padStart(2, "0")}</span>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openLightbox(work));
+
+        card.addEventListener("mouseenter", () => {
+          if (document.documentElement.getAttribute("data-style") !== "index") return;
+          hoverPreviewImg.src = work.slides[0];
+          hoverPreview.classList.add("visible");
+        });
+
+        card.addEventListener("mousemove", (e) => {
+          if (document.documentElement.getAttribute("data-style") !== "index") return;
+          const x = Math.min(e.clientX + 24, window.innerWidth - 260);
+          const y = Math.min(Math.max(e.clientY - 150, 16), window.innerHeight - 320);
+          hoverPreview.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          hoverPreview.classList.remove("visible");
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function openLightbox(work) {
+      activeWork = work;
+      activeSlide = 0;
+      updateLightboxMedia();
+      lbTag.textContent = work.categoryLabel;
+      lbTitle.textContent = work.title;
+      lbDesc.textContent = work.desc;
+      lbCat.textContent = work.categoryLabel;
+      lbFormat.textContent = work.format;
+      lbYear.textContent = work.year;
+
+      if (work.slides.length > 1) {
+        lbCarousel.classList.add("visible");
+      } else {
+        lbCarousel.classList.remove("visible");
+      }
+
+      lb.classList.add("open");
+      lbClose.focus();
+    }
+
+    function updateLightboxMedia() {
+      if (!activeWork) return;
+      lbImg.src = activeWork.slides[activeSlide];
+      lbImg.alt = `${activeWork.title} — Slide ${activeSlide + 1}`;
+      lbCounter.textContent = `${activeSlide + 1} / ${activeWork.slides.length}`;
+    }
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+      activeWork = null;
+    }
+
+    lbPrev.addEventListener("click", () => {
+      if (!activeWork) return;
+      activeSlide = (activeSlide - 1 + activeWork.slides.length) % activeWork.slides.length;
+      updateLightboxMedia();
+    });
+
+    lbNext.addEventListener("click", () => {
+      if (!activeWork) return;
+      activeSlide = (activeSlide + 1) % activeWork.slides.length;
+      updateLightboxMedia();
+    });
+
+    lbClose.addEventListener("click", closeLightbox);
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft" && activeWork?.slides.length > 1) lbPrev.click();
+      if (e.key === "ArrowRight" && activeWork?.slides.length > 1) lbNext.click();
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        renderWorks(btn.dataset.filter);
+      });
+    });
+
+    styleBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        styleBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.documentElement.setAttribute("data-style", btn.dataset.setStyle);
+        hoverPreview.classList.remove("visible");
+      });
+    });
+
+    grid.addEventListener("wheel", (e) => {
+      if (document.documentElement.getAttribute("data-style") !== "filmstrip") return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        grid.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+
+    const toast = document.getElementById("toast");
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    copyEmailBtn?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("rakboh70@gmail.com");
+        showToast("Email disalin: rakboh70@gmail.com");
+      } catch {
+        showToast("Email: rakboh70@gmail.com");
+      }
+    });
+
+    renderWorks("all");
+  </script>
+</body>
+</html>
