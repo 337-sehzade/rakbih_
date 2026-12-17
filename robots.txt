@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://337-sehzade.github.io/rakbih_/sitemap.xml
+Sitemap: https://rakbih.github.io/sitemap.xml
