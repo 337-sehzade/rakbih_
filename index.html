@@ -2081,73 +2081,21 @@
     }
 
     @media (min-width: 980px) {
-      html[data-ui="hybrid"] main.container {
-        display: grid;
-        grid-template-columns: 360px 1fr;
-        gap: 0 40px;
-        align-items: start;
-        padding-top: 28px;
-      }
       html[data-ui="hybrid"] .hero {
-        position: sticky;
-        top: 84px;
-        max-height: calc(100vh - 96px);
-        overflow-y: auto;
-        scrollbar-width: none;
-        padding: 8px 0 20px;
-        border-bottom: none;
-      }
-      html[data-ui="hybrid"] .hero::-webkit-scrollbar {
-        display: none;
-      }
-      html[data-ui="hybrid"] .hero-meta {
-        margin-bottom: 12px;
-        font-size: 11px;
+        padding: 56px 0 48px;
       }
       html[data-ui="hybrid"] .hero h1 {
-        font-size: 1.7rem;
-        line-height: 1.15;
-        margin-bottom: 16px;
-      }
-      html[data-ui="hybrid"] .about-card {
-        margin-top: 0;
-        padding: 16px;
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      html[data-ui="hybrid"] .hero-cover {
-        width: 84px;
-        height: 84px;
-        aspect-ratio: 1 / 1;
-        border-radius: 14px;
-      }
-      html[data-ui="hybrid"] .hero-cover-caption {
-        display: none;
-      }
-      html[data-ui="hybrid"] .about-text {
-        font-size: 13.5px;
-        line-height: 1.55;
-      }
-      html[data-ui="hybrid"] .hero-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
-      html[data-ui="hybrid"] .works-header {
-        padding-top: 8px;
-      }
-      html[data-ui="hybrid"] .services-section,
-      html[data-ui="hybrid"] footer {
-        grid-column: 1 / -1;
+        font-size: clamp(2.5rem, 4.6vw, 4rem);
+        max-width: 18ch;
       }
       html[data-ui="hybrid"] .works-grid {
         display: block !important;
-        column-count: 2 !important;
-        column-gap: 20px !important;
+        column-count: 3 !important;
+        column-gap: 24px !important;
       }
       html[data-ui="hybrid"] .work-card {
         break-inside: avoid;
-        margin-bottom: 20px;
+        margin-bottom: 24px;
       }
     }
 
