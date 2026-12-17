@@ -2075,30 +2075,50 @@
     }
 
     /* === PRODUCTION HYBRID LAYOUT (Split Sticky Desktop + Spotlight Tablet/Mobile) === */
+    .marquee-wrap {
+      width: 100%;
+      margin: 0;
+    }
+
     @media (min-width: 980px) {
       html[data-ui="hybrid"] main.container {
         display: grid;
-        grid-template-columns: 380px 1fr;
+        grid-template-columns: 360px 1fr;
         gap: 0 40px;
         align-items: start;
+        padding-top: 28px;
       }
       html[data-ui="hybrid"] .hero {
         position: sticky;
         top: 84px;
-        padding: 28px 0;
+        padding: 12px 0 28px;
         border-bottom: none;
       }
+      html[data-ui="hybrid"] .hero-meta {
+        margin-bottom: 14px;
+      }
       html[data-ui="hybrid"] .hero h1 {
-        font-size: 2.35rem;
+        font-size: 1.95rem;
+        line-height: 1.12;
+        margin-bottom: 18px;
       }
       html[data-ui="hybrid"] .about-card {
+        margin-top: 0;
+        padding: 16px;
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 14px;
       }
       html[data-ui="hybrid"] .hero-cover {
         aspect-ratio: 16 / 10;
       }
-      html[data-ui="hybrid"] .marquee-wrap,
+      html[data-ui="hybrid"] .hero-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      html[data-ui="hybrid"] .works-header {
+        padding-top: 12px;
+      }
       html[data-ui="hybrid"] .services-section,
       html[data-ui="hybrid"] footer {
         grid-column: 1 / -1;
@@ -2370,6 +2390,13 @@
     </div>
   </header>
 
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-item"><strong>Automotive Editorial</strong><span class="marquee-sep">&diams;</span><span>Poster Design</span><span class="marquee-sep">&diams;</span><strong>Social Media Carousel</strong><span class="marquee-sep">&diams;</span><span>Ilustrasi &amp; Cover</span><span class="marquee-sep">&diams;</span><strong>Komersial &amp; UMKM</strong><span class="marquee-sep">&diams;</span><span>Wallpaper Series</span><span class="marquee-sep">&diams;</span></div>
+      <div class="marquee-item"><strong>Automotive Editorial</strong><span class="marquee-sep">&diams;</span><span>Poster Design</span><span class="marquee-sep">&diams;</span><strong>Social Media Carousel</strong><span class="marquee-sep">&diams;</span><span>Ilustrasi &amp; Cover</span><span class="marquee-sep">&diams;</span><strong>Komersial &amp; UMKM</strong><span class="marquee-sep">&diams;</span><span>Wallpaper Series</span><span class="marquee-sep">&diams;</span></div>
+    </div>
+  </div>
+
   <main class="container">
     <section class="hero">
       <div class="hero-meta">
@@ -2444,13 +2471,6 @@
         </div>
       </div>
     </section>
-
-    <div class="marquee-wrap" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-item"><strong>Automotive Editorial</strong><span class="marquee-sep">&diams;</span><span>Poster Design</span><span class="marquee-sep">&diams;</span><strong>Social Media Carousel</strong><span class="marquee-sep">&diams;</span><span>Ilustrasi &amp; Cover</span><span class="marquee-sep">&diams;</span><strong>Komersial &amp; UMKM</strong><span class="marquee-sep">&diams;</span><span>Wallpaper Series</span><span class="marquee-sep">&diams;</span></div>
-        <div class="marquee-item"><strong>Automotive Editorial</strong><span class="marquee-sep">&diams;</span><span>Poster Design</span><span class="marquee-sep">&diams;</span><strong>Social Media Carousel</strong><span class="marquee-sep">&diams;</span><span>Ilustrasi &amp; Cover</span><span class="marquee-sep">&diams;</span><strong>Komersial &amp; UMKM</strong><span class="marquee-sep">&diams;</span><span>Wallpaper Series</span><span class="marquee-sep">&diams;</span></div>
-      </div>
-    </div>
 
     <section id="works" aria-label="Galeri Karya">
       <div class="works-header">
